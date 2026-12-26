@@ -25,7 +25,7 @@ button{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:calc
 
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-const cfg={"scan":false,"qr":"","width":0.2,"v":1798289507189,"height":0,"markerY":1,"eyeHeight":1.4,"x":0,"z":0.2,"yaw":0,"radius":0},el=id=>document.getElementById(id),start=el('start'),reset=el('reset'),say=t=>el('msg').textContent=t;
+const cfg={"scan":true,"qr":"","width":0.2,"v":1798289768662,"height":0,"markerY":1,"eyeHeight":1.4,"x":0,"z":0.5216,"yaw":0,"radius":5},el=id=>document.getElementById(id),start=el('start'),reset=el('reset'),say=t=>el('msg').textContent=t;
 const V=T.Vector3,root=new T.Group();root.visible=false;
 let ambientAction,mixer,detect,aspect=1,mark,lastScan=0,history=[],floor=[];
 let audioCtx,order=0;
