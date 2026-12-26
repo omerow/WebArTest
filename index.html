@@ -32,14 +32,14 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const defs=[],msg=document.querySelector('#msg'),go=document.querySelector('#go'),dot=document.querySelector('#dot'),ui=document.querySelector('#ui');
 const webxr=navigator.xr?await navigator.xr.isSessionSupported('immersive-ar').catch(()=>false):false;
 const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent));
-const live=defs.length>0||false; // tetikleyici veya kameraya bakan nesne var mı
+const live=defs.length>0||true; // tetikleyici veya kameraya bakan nesne var mı
 if(webxr)android();else if(apple&&live)iphone();else native();
 
 function native(){ // iPhone (ve WebXR olmayan cihazlar): telefonun hazır AR görüntüleyicisi
   if(live)msg.textContent='Bu cihazda tetikleyiciler çalışmaz, sahne sabit gösterilir.';else ui.hidden=true;
   const m=document.createElement('model-viewer');
-  const set={src:'scene.glb?v=1798290186871','camera-controls':'',autoplay:'',ar:'','ar-placement':'floor','ar-scale':'fixed','ar-modes':'quick-look scene-viewer'};
-  if(true)set['ios-src']='ios.usdz?v=1798290186871';
+  const set={src:'scene.glb?v=1798290489903','camera-controls':'',autoplay:'',ar:'','ar-placement':'floor','ar-scale':'fixed','ar-modes':'quick-look scene-viewer'};
+  if(true)set['ios-src']='ios.usdz?v=1798290489903';
   for(const k in set)m.setAttribute(k,set[k]);
   m.innerHTML='<button slot="ar-button">Zemine yerleştir</button>';
   document.body.append(m);
@@ -59,7 +59,7 @@ function content(ready){ // model, tetikleyiciler, kameraya bakma (iki cihazda o
   const boxes=defs.map(d=>{
     const o=new THREE.Object3D();
     o.position.fromArray(d.p);o.quaternion.fromArray(d.q);o.scale.fromArray(d.s);root.add(o);
-    const audio=d.file?Object.assign(new Audio(d.file+'?v=1798290186871'),{loop:true,preload:'auto'}):null;
+    const audio=d.file?Object.assign(new Audio(d.file+'?v=1798290489903'),{loop:true,preload:'auto'}):null;
     return {...d,o,audio,inside:false,stopped:[]};
   });
   const targets={};
@@ -80,7 +80,7 @@ function content(ready){ // model, tetikleyiciler, kameraya bakma (iki cihazda o
       else b.stopped.forEach(a=>a.play().catch(()=>{}));
     }
   }
-  new GLTFLoader().load('scene.glb?v=1798290186871',g=>{
+  new GLTFLoader().load('scene.glb?v=1798290489903',g=>{
     g.scene.traverse(o=>{if(o.isMesh)o.frustumCulled=false;if(o.userData.tid)targets[o.userData.tid]=o;if(o.userData.lookAt)looks.push(o);});
     root.add(g.scene);reset();
     if(g.animations[0]){mixer=new THREE.AnimationMixer(g.scene);mixer.clipAction(g.animations[0]).play();}
